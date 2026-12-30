@@ -9,8 +9,8 @@ serving the built frontend from `dist/` as static files.
   `DELETE`, `POST` with missing-field validation), `/info` page.
 - 3.7–3.8: morgan logging, including the POST body via a custom token.
 - 3.9: CORS enabled for the frontend in development.
-- 3.10 / 3.21: deployment-ready (see below) — actual deployment needs
-  Qais's own Fly.io/Render account, so it is not deployed yet.
+- 3.10 / 3.21: deployed on Render (free tier), connected to MongoDB
+  Atlas Cluster0. Live at https://phonebook-backend-50pq.onrender.com
 - 3.11: frontend built into `dist/` and served by Express; the frontend
   uses the relative base URL `/api/persons`.
 - 3.12: `mongo.js` command line tool (list / add persons).

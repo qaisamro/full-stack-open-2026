@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Blog from './Blog'
 
-describe('<Blog />', () => {
+describe('<Blog /> single blog view', () => {
   const blog = {
     title: 'Component testing is done with react-testing-library',
     author: 'Qais Amro',
@@ -14,35 +14,45 @@ describe('<Blog />', () => {
     }
   }
 
-  const user = {
+  const creator = {
     username: 'qais',
     name: 'Qais Amro'
   }
 
-  test('renders title and author, but not url or likes by default', () => {
+  const otherUser = {
+    username: 'another',
+    name: 'Another User'
+  }
+
+  test('unauthenticated users see blog information and likes, but no buttons', () => {
     const { container } = render(
-      <Blog blog={blog} handleLike={() => {}} handleRemove={() => {}} user={user} />
+      <Blog blog={blog} handleLike={() => {}} handleRemove={() => {}} user={null} />
     )
 
     const div = container.querySelector('.blog')
     expect(div).toHaveTextContent('Component testing is done with react-testing-library')
-    expect(div).toHaveTextContent('Qais Amro')
-    expect(div).not.toHaveTextContent('https://example.com/component-testing')
-    expect(div).not.toHaveTextContent('likes 5')
+    expect(div).toHaveTextContent('https://example.com/component-testing')
+    expect(div).toHaveTextContent('likes 5')
+    expect(screen.queryByText('like')).toBeNull()
+    expect(screen.queryByText('remove')).toBeNull()
   })
 
-  test('clicking the view button shows url and likes', async () => {
-    const userEvents = userEvent.setup()
-
+  test('authenticated non-creator is shown only the like button', () => {
     render(
-      <Blog blog={blog} handleLike={() => {}} handleRemove={() => {}} user={user} />
+      <Blog blog={blog} handleLike={() => {}} handleRemove={() => {}} user={otherUser} />
     )
 
-    const button = screen.getByText('view')
-    await userEvents.click(button)
+    expect(screen.getByText('like')).toBeDefined()
+    expect(screen.queryByText('remove')).toBeNull()
+  })
 
-    expect(screen.getByText('https://example.com/component-testing')).toBeDefined()
-    expect(screen.getByText('likes 5')).toBeDefined()
+  test('the creator is also shown the delete button', () => {
+    render(
+      <Blog blog={blog} handleLike={() => {}} handleRemove={() => {}} user={creator} />
+    )
+
+    expect(screen.getByText('like')).toBeDefined()
+    expect(screen.getByText('remove')).toBeDefined()
   })
 
   test('clicking the like button twice calls the handler twice', async () => {
@@ -50,10 +60,9 @@ describe('<Blog />', () => {
     const mockHandler = vi.fn()
 
     render(
-      <Blog blog={blog} handleLike={mockHandler} handleRemove={() => {}} user={user} />
+      <Blog blog={blog} handleLike={mockHandler} handleRemove={() => {}} user={creator} />
     )
 
-    await userEvents.click(screen.getByText('view'))
     const likeButton = screen.getByText('like')
     await userEvents.click(likeButton)
     await userEvents.click(likeButton)

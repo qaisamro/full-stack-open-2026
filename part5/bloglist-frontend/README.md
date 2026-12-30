@@ -1,7 +1,9 @@
 # Blog list frontend
 
-Full Stack Open Part 5 frontend (exercises 5.1-5.16) for the Part 4 blog
-list backend.
+Full Stack Open Part 5 frontend (exercises 5.1-5.16, 5.24-5.27, 5.29-5.31)
+for the Part 4 blog list backend. React Router views: blog list `/`,
+login `/login`, single blog `/blogs/:id`, create blog `/create`.
+Styled with MaterialUI.
 
 ```bash
 npm install

@@ -1,0 +1,10 @@
+POST http://localhost:3003/api/blogs
+Content-Type: application/json
+Authorization: Bearer <token>
+
+{
+  "title": "async/await simplifies making async calls",
+  "author": "Qais Amro",
+  "url": "https://example.com/async-await",
+  "likes": 3
+}

@@ -1,0 +1,1 @@
+{"author":"Qais Ahmad Amro","description":"Full Stack Open Part 5 Playwright end-to-end tests (exercises 5.17-5.23)","devDependencies":{"@playwright/test":"^1.52.0"},"license":"MIT","name":"bloglist-e2e","scripts":{"test":"playwright test","test:report":"playwright show-report"},"version":"1.0.0"}
